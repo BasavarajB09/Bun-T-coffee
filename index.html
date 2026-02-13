@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basu AI Cafe - 3D Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#1e1e1e,#2b2b2b);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    padding:20px 50px;
+    display:flex;
+    justify-content:space-between;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    z-index:100;
+}
+
+nav h1{
+    color:#ffb347;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:#ffb347;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+#canvas-container{
+    width:100%;
+    height:60vh;
+}
+
+.hero h2{
+    margin-top:20px;
+    font-size:32px;
+    color:#ffb347;
+}
+
+/* PROJECT SECTION */
+section{
+    padding:100px 50px;
+    text-align:center;
+}
+
+.projects{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    padding:30px;
+    width:280px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    transition:0.5s;
+}
+
+.card:hover{
+    transform:scale(1.1);
+}
+
+.card h3{
+    color:#ffb347;
+}
+
+/* CONTACT */
+.contact input, .contact textarea{
+    width:60%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    padding:10px 20px;
+    background:#ffb347;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+footer{
+    padding:20px;
+    text-align:center;
+    background:#000;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>☕ Basu AI Cafe</h1>
+    <ul>
+        <li>Home</li>
+        <li>Projects</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <div id="canvas-container"></div>
+    <h2>Welcome to My 3D AI Portfolio</h2>
+</div>
+
+<section>
+    <h2>My AI Projects</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>AI Chatbot</h3>
+            <p>Python based intelligent chatbot system</p>
+        </div>
+        <div class="card">
+            <h3>Machine Learning Model</h3>
+            <p>Prediction system using ML algorithms</p>
+        </div>
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>Advanced 3D interactive website</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact">
+    <h2>Contact Me</h2>
+    <input type="text" placeholder="Your Name"><br>
+    <input type="email" placeholder="Your Email"><br>
+    <textarea rows="4" placeholder="Your Message"></textarea><br>
+    <button>Send</button>
+</section>
+
+<footer>
+    © 2026 Basu | AI Developer
+</footer>
+
+<!-- Three.js CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+    75,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    1000
+);
+
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setSize(window.innerWidth, window.innerHeight * 0.6);
+document.getElementById("canvas-container").appendChild(renderer.domElement);
+
+const geometry = new THREE.CylinderGeometry(2,2,3,32);
+const material = new THREE.MeshStandardMaterial({
+    color:0x6b3e26
+});
+const cup = new THREE.Mesh(geometry, material);
+scene.add(cup);
+
+const light = new THREE.PointLight(0xffffff,1);
+light.position.set(10,10,10);
+scene.add(light);
+
+camera.position.z = 7;
+
+function animate(){
+    requestAnimationFrame(animate);
+    cup.rotation.y += 0.01;
+    cup.rotation.x += 0.005;
+    renderer.render(scene,camera);
+}
+
+animate();
+
+window.addEventListener('resize',()=>{
+    renderer.setSize(window.innerWidth, window.innerHeight * 0.6);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+});
+</script>
+
+</body>
+</html>
